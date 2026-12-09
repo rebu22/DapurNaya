@@ -28,7 +28,7 @@
 
       <div class="flex items-center gap-2">
         <a
-          :href="waLink('Halo DapurNaya! Saya mau tanya-tanya dulu tentang paket catering.')"
+          :href="content.waLink('Halo DapurNaya! Saya mau tanya-tanya dulu tentang paket catering.')"
           target="_blank"
           rel="noopener"
           class="hidden rounded-full bg-moss px-6 py-2.5 text-sm font-bold text-mist shadow-soft transition-all duration-300 hover:scale-105 hover:shadow-lift active:scale-95 sm:inline-block"
@@ -67,7 +67,7 @@
           <i :class="tautan.ikon" class="mr-3 w-5 text-clay"></i>{{ tautan.label }}
         </RouterLink>
         <a
-          :href="waLink('Halo DapurNaya! Saya mau tanya-tanya dulu tentang paket catering.')"
+          :href="content.waLink('Halo DapurNaya! Saya mau tanya-tanya dulu tentang paket catering.')"
           target="_blank"
           rel="noopener"
           class="mt-2 block rounded-full bg-moss px-6 py-3 text-center text-sm font-bold text-mist"
@@ -82,7 +82,9 @@
 <script setup>
 import { ref, watch } from 'vue'
 import { RouterLink, useRoute } from 'vue-router'
-import { waLink } from '@/data/catering.js'
+import { useContentStore } from '@/stores/content.js'
+
+const content = useContentStore()
 
 const buka = ref(false)
 const route = useRoute()

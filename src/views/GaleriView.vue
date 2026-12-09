@@ -1,10 +1,10 @@
 <template>
   <div>
     <PageHero
-      eyebrow="Galeri acara"
+      :eyebrow="content.pages.galeri.eyebrow"
       ikon="fa-solid fa-images"
-      judul="Bukti lebih enak dari janji."
-      deskripsi="Foto asli dari acara pelanggan — bukan stok foto studio. Klik foto mana pun untuk melihat lebih besar."
+      :judul="content.pages.galeri.judul"
+      :deskripsi="content.pages.galeri.deskripsi"
     >
       <template #blob>
         <div class="blob-d absolute -left-20 top-10 h-80 w-80 bg-sand/50 blur-3xl"></div>
@@ -53,7 +53,7 @@
         </button>
       </div>
       <p class="mt-4 text-center text-sm font-bold text-grass">
-        Menampilkan {{ fotoTampil.length }} dari {{ galeri.length }} foto
+        Menampilkan {{ fotoTampil.length }} dari {{ content.galeri.length }} foto
       </p>
     </section>
 
@@ -73,17 +73,24 @@ import { computed, ref } from 'vue'
 import PageHero from '@/components/PageHero.vue'
 import CtaBanner from '@/components/CtaBanner.vue'
 import GaleriModal from '@/components/GaleriModal.vue'
-import { galeri } from '@/data/catering.js'
+import { useContentStore } from '@/stores/content.js'
 
-const kategori = ['Semua', 'Pernikahan', 'Hajatan', 'Kantor', 'Syukuran', 'Dapur']
+const content = useContentStore()
+
+const kategori = computed(() => {
+  const base = ['Semua', 'Pernikahan', 'Hajatan', 'Kantor', 'Syukuran', 'Dapur']
+  const extra = [...new Set(content.galeri.map((g) => g.kategori).filter(Boolean))]
+    .filter((k) => !base.includes(k))
+  return [...base, ...extra]
+})
 const filterAktif = ref('Semua')
 const modalBuka = ref(false)
 const indeksAktif = ref(0)
 
 const fotoTampil = computed(() =>
   filterAktif.value === 'Semua'
-    ? galeri
-    : galeri.filter((g) => g.kategori === filterAktif.value || (filterAktif.value === 'Syukuran' && (g.kategori === 'Syukuran' || g.kategori === 'Aqiqah' || g.kategori === 'Harian'))),
+    ? content.galeri
+    : content.galeri.filter((g) => g.kategori === filterAktif.value || (filterAktif.value === 'Syukuran' && (g.kategori === 'Syukuran' || g.kategori === 'Aqiqah' || g.kategori === 'Harian'))),
 )
 
 const fotoAktif = computed(() => fotoTampil.value[indeksAktif.value] ?? { src: '', judul: '', kategori: '' })

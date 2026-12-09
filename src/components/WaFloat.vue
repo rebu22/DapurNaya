@@ -1,6 +1,6 @@
 <template>
   <a
-    :href="waLink('Halo DapurNaya! Saya mau tanya-tanya tentang catering.')"
+    :href="content.waLink('Halo DapurNaya! Saya mau tanya-tanya tentang catering.')"
     target="_blank"
     rel="noopener"
     aria-label="Hubungi DapurNaya lewat WhatsApp"
@@ -11,5 +11,7 @@
 </template>
 
 <script setup>
-import { waLink } from '@/data/catering.js'
+import { useContentStore } from '@/stores/content.js'
+
+const content = useContentStore()
 </script>

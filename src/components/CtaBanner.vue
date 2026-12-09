@@ -10,7 +10,7 @@
         </h2>
         <div class="mt-8 flex flex-col justify-center gap-4 sm:flex-row">
           <a
-            :href="waLink('Halo DapurNaya! Saya mau konsultasi kebutuhan catering untuk acara saya.')"
+            :href="content.waLink('Halo DapurNaya! Saya mau konsultasi kebutuhan catering untuk acara saya.')"
             target="_blank"
             rel="noopener"
             class="rounded-full bg-clay px-10 py-4 text-base font-bold text-white shadow-float transition-all duration-300 hover:scale-105 active:scale-95"
@@ -31,7 +31,9 @@
 
 <script setup>
 import { RouterLink } from 'vue-router'
-import { waLink } from '@/data/catering.js'
+import { useContentStore } from '@/stores/content.js'
+
+const content = useContentStore()
 
 defineProps({
   judul: {

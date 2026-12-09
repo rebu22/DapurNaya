@@ -1,10 +1,10 @@
 <template>
   <div>
     <PageHero
-      eyebrow="Paket & harga"
+      :eyebrow="content.pages.paket.eyebrow"
       ikon="fa-solid fa-book-open"
-      judul="Harga jujur, porsi tidak pelit."
-      deskripsi="Semua harga di bawah sudah termasuk pajak, alat saji, dan ongkir area Sleman–Kota–Bantul untuk pemesanan di atas 100 pax. Tidak ada biaya siluman."
+      :judul="content.pages.paket.judul"
+      :deskripsi="content.pages.paket.deskripsi"
     >
       <template #blob>
         <div class="blob-b absolute -left-24 top-10 h-80 w-80 bg-sand/50 blur-3xl"></div>
@@ -27,13 +27,13 @@
 
     <section class="mx-auto max-w-7xl px-4 pb-10 sm:px-6 lg:px-8">
       <p class="mb-6 text-sm font-bold text-grass">
-        Menampilkan {{ paketTampil.length }} dari {{ paketMenu.length }} paket
+        Menampilkan {{ paketTampil.length }} dari {{ content.paketMenu.length }} paket
         <span v-if="filterAktif !== 'Semua'">· kategori “{{ filterAktif }}”</span>
       </p>
       <div class="grid gap-8 md:grid-cols-2 lg:grid-cols-3">
         <MenuCard
           v-for="(paket, i) in paketTampil"
-          :key="paket.nama"
+          :key="i"
           :paket="paket"
           :radius-class="radiusCycle[i % radiusCycle.length]"
         />
@@ -65,7 +65,7 @@
             plus kering tempe, tetap kenyang dan rapi disajikan.
           </p>
           <a
-            :href="waLink('Halo DapurNaya! Budget saya di bawah Rp 20.000/pax. Tolong susunkan paket yang pas.')"
+            :href="content.waLink('Halo DapurNaya! Budget saya di bawah Rp 20.000/pax. Tolong susunkan paket yang pas.')"
             target="_blank"
             rel="noopener"
             class="mt-6 inline-block rounded-full bg-white px-8 py-3.5 font-bold text-sienna transition-all duration-300 hover:scale-105 active:scale-95"
@@ -90,13 +90,16 @@ import { computed, ref } from 'vue'
 import PageHero from '@/components/PageHero.vue'
 import MenuCard from '@/components/MenuCard.vue'
 import CtaBanner from '@/components/CtaBanner.vue'
-import { paketMenu, waLink } from '@/data/catering.js'
+import { useContentStore } from '@/stores/content.js'
+
+const content = useContentStore()
 
 const kategori = ['Semua', 'Box', 'Prasmanan', 'Syukuran', 'Langganan']
 const filterAktif = ref('Semua')
 const radiusCycle = ['card-radius-1', 'card-radius-2', 'card-radius-3', 'card-radius-4', 'card-radius-5', 'card-radius-6']
 
 const kategoriOf = (paket) => {
+  if (paket.kategori && paket.kategori !== 'Lainnya') return paket.kategori
   if (paket.satuan === 'box' || paket.nama.includes('Box') || paket.nama.includes('Coffee')) return 'Box'
   if (paket.satuan === 'pax') return 'Prasmanan'
   if (paket.nama.includes('Tumpeng') || paket.nama.includes('Aqiqah')) return 'Syukuran'
@@ -105,7 +108,7 @@ const kategoriOf = (paket) => {
 
 const paketTampil = computed(() =>
   filterAktif.value === 'Semua'
-    ? paketMenu
-    : paketMenu.filter((p) => kategoriOf(p) === filterAktif.value),
+    ? content.paketMenu
+    : content.paketMenu.filter((p) => kategoriOf(p) === filterAktif.value),
 )
 </script>

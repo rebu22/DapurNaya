@@ -37,3 +37,7 @@ __screenshots__/
 
 # Vite
 *.timestamp-*-*.mjs
+
+# Screenshot lokal (berisi info sensitif, jangan di-commit)
+image.png
+.env.local

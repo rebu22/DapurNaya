@@ -15,7 +15,7 @@
           </span>
         </div>
         <p class="mt-5 text-sm leading-relaxed text-mist/80">
-          Website jualan Ibu kami tercinta yang ditujukan untuk Ibu kami agar memudahkan setiap orang untuk memesan makanan buatan Ibu kami. Semua dimasak di dapur Ibu sendiri.
+          {{ content.kontak.deskripsiFooter }}
         </p>
         <div class="mt-5 flex gap-3">
           <a v-for="sos in sosial" :key="sos.label" :href="sos.href" target="_blank" rel="noopener"
@@ -40,11 +40,11 @@
       <div class="lg:justify-self-center">
         <h3 class="text-sm font-extrabold uppercase tracking-[0.18em] text-sand">Dapur Kami</h3>
         <ul class="mt-5 space-y-3 text-sm text-mist/80">
-          <li><i class="fa-solid fa-location-dot mr-2 text-clay"></i>Jl. Rapak Indah Gg. Jaya Indah No.99A</li>
-          <li><i class="fa-solid fa-clock mr-2 text-clay"></i>Buka setiap hari, menyesuaikan pesanan</li>
+          <li><i class="fa-solid fa-location-dot mr-2 text-clay"></i>{{ content.kontak.alamat }}</li>
+          <li><i class="fa-solid fa-clock mr-2 text-clay"></i>{{ content.kontak.jamOperasional }}</li>
           <li>
-            <a :href="waLink('Halo DapurNaya!')" target="_blank" rel="noopener" class="font-bold transition-colors hover:text-white">
-              <i class="fa-brands fa-whatsapp mr-2 text-clay"></i>0822-5304-4857
+            <a :href="content.waLink('Halo DapurNaya!')" target="_blank" rel="noopener" class="font-bold transition-colors hover:text-white">
+              <i class="fa-brands fa-whatsapp mr-2 text-clay"></i>{{ content.waDisplay }}
             </a>
           </li>
         </ul>
@@ -60,8 +60,11 @@
 </template>
 
 <script setup>
+import { computed } from 'vue'
 import { RouterLink } from 'vue-router'
-import { waLink } from '@/data/catering.js'
+import { useContentStore } from '@/stores/content.js'
+
+const content = useContentStore()
 
 const tautanNav = [
   { path: '/', label: 'Beranda' },
@@ -71,10 +74,12 @@ const tautanNav = [
   { path: '/pemesanan', label: 'Pemesanan' },
 ]
 
-const sosial = [
-  { label: 'Instagram DapurNaya', ikon: 'fa-brands fa-instagram', href: 'https://instagram.com' },
-  { label: 'Facebook DapurNaya', ikon: 'fa-brands fa-facebook-f', href: 'https://facebook.com' },
-  { label: 'TikTok DapurNaya', ikon: 'fa-brands fa-tiktok', href: 'https://tiktok.com' },
-  { label: 'WhatsApp DapurNaya', ikon: 'fa-brands fa-whatsapp', href: waLink('Halo DapurNaya!') },
-]
+const sosial = computed(() =>
+  [
+    { label: 'Instagram DapurNaya', ikon: 'fa-brands fa-instagram', href: content.kontak.instagram },
+    { label: 'Facebook DapurNaya', ikon: 'fa-brands fa-facebook-f', href: content.kontak.facebook },
+    { label: 'TikTok DapurNaya', ikon: 'fa-brands fa-tiktok', href: content.kontak.tiktok },
+    { label: 'WhatsApp DapurNaya', ikon: 'fa-brands fa-whatsapp', href: content.waLink('Halo DapurNaya!') },
+  ].filter((s) => s.href),
+)
 </script>

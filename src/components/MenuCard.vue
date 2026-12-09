@@ -15,7 +15,7 @@
       <h3 class="font-display text-2xl font-bold text-loam">{{ paket.nama }}</h3>
       <p class="mt-2 flex-1 text-sm leading-relaxed text-bark">{{ paket.deskripsi }}</p>
       <ul class="mt-4 space-y-2">
-        <li v-for="item in paket.isi.slice(0, 3)" :key="item" class="flex items-center gap-2 text-sm font-semibold text-grass">
+        <li v-for="item in (paket.isi || []).slice(0, 3)" :key="item" class="flex items-center gap-2 text-sm font-semibold text-grass">
           <i class="fa-solid fa-circle-check text-moss"></i>{{ item }}
         </li>
       </ul>
@@ -25,7 +25,7 @@
           <span class="text-xs font-bold text-grass">per {{ paket.satuan }}</span>
         </p>
         <a
-          :href="waLink(`Halo DapurNaya! Saya tertarik dengan ${paket.nama} (${rupiah(paket.harga)}/${paket.satuan}). Boleh info lebih lanjut?`)"
+          :href="content.waLink(`Halo DapurNaya! Saya tertarik dengan ${paket.nama} (${rupiah(paket.harga)}/${paket.satuan}). Boleh info lebih lanjut?`)"
           target="_blank"
           rel="noopener"
           class="rounded-full bg-clay px-5 py-2.5 text-sm font-bold text-white transition-all duration-300 hover:scale-105 hover:bg-moss active:scale-95"
@@ -38,7 +38,10 @@
 </template>
 
 <script setup>
-import { rupiah, waLink } from '@/data/catering.js'
+import { rupiah } from '@/data/catering.js'
+import { useContentStore } from '@/stores/content.js'
+
+const content = useContentStore()
 
 defineProps({
   paket: { type: Object, required: true },

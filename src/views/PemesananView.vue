@@ -1,10 +1,10 @@
 <template>
   <div>
     <PageHero
-      eyebrow="Form pemesanan"
+      :eyebrow="content.pages.pemesanan.eyebrow"
       ikon="fa-solid fa-clipboard-list"
-      judul="Ceritakan acaramu, kami balas hari ini juga."
-      deskripsi="Isi form di bawah — estimasi penawaran langsung muncul. Setelah itu tinggal kirim ke WhatsApp kami, beres."
+      :judul="content.pages.pemesanan.judul"
+      :deskripsi="content.pages.pemesanan.deskripsi"
     >
       <template #blob>
         <div class="blob-a absolute -left-20 top-10 h-80 w-80 bg-sand/50 blur-3xl"></div>
@@ -51,7 +51,7 @@
             <select id="paket" v-model="form.paket"
               class="h-12 w-full appearance-none rounded-full border border-timber bg-white/50 px-5 text-sm font-semibold outline-none transition-all focus-visible:ring-2 focus-visible:ring-moss/30 focus-visible:ring-offset-2">
               <option value="" disabled>Pilih paket</option>
-              <option v-for="p in paketMenu" :key="p.nama" :value="p.nama">{{ p.nama }} — {{ rupiah(p.harga) }}/{{ p.satuan }}</option>
+              <option v-for="(p, pi) in content.paketMenu" :key="pi" :value="p.nama">{{ p.nama }} — {{ rupiah(p.harga) }}/{{ p.satuan }}</option>
             </select>
             <p v-if="errors.paket" class="mt-1 text-xs font-bold text-sienna">{{ errors.paket }}</p>
           </div>
@@ -74,7 +74,7 @@
           class="mt-6 w-full rounded-full bg-moss px-8 py-4 text-base font-bold text-mist shadow-soft transition-all duration-300 hover:scale-[1.02] hover:shadow-lift active:scale-95">
           <i class="fa-brands fa-whatsapp mr-2"></i>Kirim Pesanan via WhatsApp
         </button>
-        <p class="mt-3 text-center text-xs text-grass">Terkirim ke 0822-5304-4857 · balasan di jam kerja maks. 3 jam</p>
+        <p class="mt-3 text-center text-xs text-grass">Terkirim ke {{ content.waDisplay }} · balasan di jam kerja maks. 3 jam</p>
       </form>
 
       <!-- Estimasi + kontak -->
@@ -92,9 +92,9 @@
         <div class="card-radius-4 border border-timber/50 bg-cream p-8 shadow-soft">
           <h3 class="font-display text-xl font-bold text-loam">Lebih suka langsung ngobrol?</h3>
           <ul class="mt-4 space-y-3 text-sm font-semibold text-bark">
-            <li><i class="fa-brands fa-whatsapp mr-2 text-moss"></i>0822-5304-4857 (chat only, fast respon)</li>
-            <li><i class="fa-solid fa-location-dot mr-2 text-clay"></i>Jl. Kaliurang KM 7, Sleman</li>
-            <li><i class="fa-solid fa-clock mr-2 text-clay"></i>Senin–Sabtu, 07.00–19.00</li>
+            <li><i class="fa-brands fa-whatsapp mr-2 text-moss"></i>{{ content.waDisplay }} (chat only, fast respon)</li>
+            <li><i class="fa-solid fa-location-dot mr-2 text-clay"></i>{{ content.kontak.alamat }}</li>
+            <li><i class="fa-solid fa-clock mr-2 text-clay"></i>{{ content.kontak.jamOperasional }}</li>
           </ul>
         </div>
       </aside>
@@ -105,7 +105,7 @@
         <p class="text-xs font-extrabold uppercase tracking-[0.22em] text-clay">Masih bingung?</p>
         <h2 class="font-display mt-3 text-4xl font-bold text-loam">Jawaban singkatnya ada di sini.</h2>
       </div>
-      <FaqAccordion :daftar="faq" class="mt-10" />
+      <FaqAccordion :daftar="content.faq" class="mt-10" />
     </section>
   </div>
 </template>
@@ -114,7 +114,10 @@
 import { computed, reactive, ref } from 'vue'
 import PageHero from '@/components/PageHero.vue'
 import FaqAccordion from '@/components/FaqAccordion.vue'
-import { faq, paketMenu, rupiah, waLink } from '@/data/catering.js'
+import { rupiah } from '@/data/catering.js'
+import { useContentStore } from '@/stores/content.js'
+
+const content = useContentStore()
 
 const jenisAcara = ['Hajatan / Syukuran', 'Kantor / Rapat', 'Ulang Tahun / Arisan', 'Aqiqah', 'Harian / Rantangan', 'Lainnya']
 const hariIni = new Date().toISOString().split('T')[0]
@@ -131,7 +134,7 @@ const form = reactive({
 const errors = reactive({})
 const formError = ref('')
 
-const paketDipilih = computed(() => paketMenu.find((p) => p.nama === form.paket))
+const paketDipilih = computed(() => content.paketMenu.find((p) => p.nama === form.paket))
 const estimasi = computed(() =>
   paketDipilih.value && Number(form.porsi) > 0
     ? paketDipilih.value.harga * Number(form.porsi)
@@ -178,6 +181,6 @@ const kirimKeWa = () => {
     `Estimasi: ${rupiah(estimasi.value)}`,
     form.catatan.trim() ? `Catatan: ${form.catatan.trim()}` : null,
   ].filter(Boolean).join('\n')
-  window.open(waLink(pesan), '_blank')
+  window.open(content.waLink(pesan), '_blank')
 }
 </script>

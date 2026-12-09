@@ -8,12 +8,11 @@
     >
       <div class="max-w-2xl">
         <h1 class="font-display mt-6 text-5xl font-bold leading-[1.05] text-loam md:text-7xl">
-          Hajatan tenang, tamu kenyang, tuan rumah
-          <span class="italic text-clay">tersenyum.</span>
+          {{ content.pages.home.heroTitle }}
+          <span class="italic text-clay">{{ content.pages.home.heroAccent }}</span>
         </h1>
         <p class="mt-6 text-lg leading-relaxed text-bark">
-          DapurNaya merupakan usaha catering milik Ibu kami yang dibuat dengan sepenuh hati untuk kalian
-          pelanggan tercinta kami.
+          {{ content.pages.home.heroDesc }}
         </p>
         <div class="mt-8 flex flex-col gap-4 sm:flex-row">
           <RouterLink
@@ -34,7 +33,7 @@
       <div class="relative mx-auto w-full max-w-lg">
         <div class="blob-c absolute -inset-6 bg-moss/10 blur-2xl"></div>
         <img
-          src="https://images.unsplash.com/photo-1555244162-803834f70033?w=1000&q=80&auto=format&fit=crop"
+          :src="content.pages.home.heroImage"
           alt="Hidangan prasmanan DapurNaya yang tersaji hangat"
           class="relative w-full -rotate-2 rounded-[2rem] border-4 border-white object-cover shadow-float transition-transform duration-700 hover:rotate-0 hover:scale-[1.02]"
           loading="eager"
@@ -51,4 +50,7 @@
 
 <script setup>
 import { RouterLink } from 'vue-router'
+import { useContentStore } from '@/stores/content.js'
+
+const content = useContentStore()
 </script>

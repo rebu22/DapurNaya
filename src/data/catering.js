@@ -1,7 +1,7 @@
 export const WA_NUMBER = '6282253044857'
 
-export const waLink = (pesan) =>
-  `https://wa.me/${WA_NUMBER}?text=${encodeURIComponent(pesan)}`
+export const waLink = (pesan, nomor = WA_NUMBER) =>
+  `https://wa.me/${nomor}?text=${encodeURIComponent(pesan)}`
 
 export const rupiah = (n) => 'Rp ' + n.toLocaleString('id-ID')
 

@@ -6,7 +6,7 @@
         <h2 class="font-display mt-3 text-4xl font-bold text-loam md:text-5xl">2 langkah cepat untuk makananmu!</h2>
       </div>
       <div class="relative mx-auto mt-14 grid max-w-3xl gap-10 md:grid-cols-2 md:gap-8">
-        <div v-for="(langkah, i) in langkahPesan" :key="langkah.judul" class="relative text-center">
+        <div v-for="(langkah, i) in content.langkahPesan" :key="i" class="relative text-center">
           <span class="relative mx-auto flex h-20 w-20 items-center justify-center rounded-full border-2 border-timber bg-cream text-3xl text-moss shadow-soft">
             <i :class="langkah.ikon"></i>
             <span class="font-display absolute -right-2 -top-2 flex h-8 w-8 items-center justify-center rounded-full bg-clay text-base font-bold text-white">{{ i + 1 }}</span>
@@ -20,5 +20,7 @@
 </template>
 
 <script setup>
-import { langkahPesan } from '@/data/catering.js'
+import { useContentStore } from '@/stores/content.js'
+
+const content = useContentStore()
 </script>
