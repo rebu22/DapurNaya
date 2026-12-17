@@ -14,22 +14,36 @@
         <button
           v-for="kat in kategori"
           :key="kat"
+          type="button"
+          :aria-pressed="filterAktif === kat"
           @click="filterAktif = kat"
-          class="rounded-full px-7 py-3 text-sm font-bold transition-all duration-300 active:scale-95"
+          class="inline-flex items-center gap-2 rounded-full px-7 py-3 text-sm font-bold transition-all duration-300 active:scale-95"
           :class="filterAktif === kat
-            ? 'bg-moss text-mist shadow-soft'
+            ? 'bg-moss text-mist shadow-soft ring-2 ring-moss/30 ring-offset-2 ring-offset-cream'
             : 'border border-timber bg-white/60 text-bark hover:border-moss hover:text-moss'"
         >
+          <i v-if="filterAktif === kat" class="fa-solid fa-check text-xs" aria-hidden="true"></i>
           {{ kat }}
         </button>
       </template>
     </PageHero>
 
     <section class="mx-auto max-w-7xl px-4 pb-10 sm:px-6 lg:px-8">
-      <p class="mb-6 text-sm font-bold text-grass">
-        Menampilkan {{ paketTampil.length }} dari {{ content.paketMenu.length }} paket
-        <span v-if="filterAktif !== 'Semua'">· kategori “{{ filterAktif }}”</span>
-      </p>
+      <div class="mb-6 flex flex-wrap items-center justify-between gap-3">
+        <p class="text-sm font-bold text-grass">
+          Menampilkan {{ paketTampil.length }} dari {{ content.paketMenu.length }} paket
+          <span v-if="filterAktif !== 'Semua'">· kategori “{{ filterAktif }}”</span>
+        </p>
+        <button
+          v-if="filterAktif !== 'Semua'"
+          type="button"
+          @click="filterAktif = 'Semua'"
+          class="inline-flex items-center gap-1.5 rounded-full border border-moss/30 bg-white/80 px-4 py-1.5 text-xs font-bold text-moss transition-all hover:bg-moss hover:text-mist"
+        >
+          <i class="fa-solid fa-rotate-left" aria-hidden="true"></i>
+          Reset ke Semua
+        </button>
+      </div>
       <div class="grid gap-8 md:grid-cols-2 lg:grid-cols-3">
         <MenuCard
           v-for="(paket, i) in paketTampil"
@@ -42,6 +56,15 @@
         <i class="fa-solid fa-magnifying-glass text-4xl text-clay"></i>
         <p class="font-display mt-4 text-2xl font-bold text-loam">Belum ada paket di kategori ini</p>
         <p class="mt-2 text-sm text-bark">Coba kategori lain, atau chat kami untuk paket racikan khusus.</p>
+        <button
+          v-if="filterAktif !== 'Semua'"
+          type="button"
+          @click="filterAktif = 'Semua'"
+          class="mt-6 inline-flex items-center gap-2 rounded-full bg-moss px-6 py-2.5 text-sm font-bold text-mist shadow-soft transition-all hover:scale-105 active:scale-95"
+        >
+          <i class="fa-solid fa-rotate-left" aria-hidden="true"></i>
+          Lihat Semua Paket
+        </button>
       </div>
     </section>
 

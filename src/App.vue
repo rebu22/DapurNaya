@@ -1,5 +1,5 @@
 <template>
-  <div class="min-h-screen">
+  <div class="min-h-screen" :class="{ 'pb-20 sm:pb-16': !isAdmin }">
     <template v-if="!isAdmin">
       <AppHeader />
       <main>

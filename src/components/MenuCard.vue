@@ -6,6 +6,7 @@
         :alt="paket.nama"
         class="h-52 w-full object-cover transition-transform duration-700 group-hover:scale-105"
         loading="lazy"
+        decoding="async"
       />
       <span class="absolute left-4 top-4 rounded-full bg-loam/80 px-4 py-1.5 text-xs font-extrabold uppercase tracking-wider text-white backdrop-blur-sm">
         {{ paket.tag }}

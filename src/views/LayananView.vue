@@ -19,6 +19,7 @@
           :key="i"
           :item="item"
           :radius-class="radiusCycle[i % radiusCycle.length]"
+          heading-tag="h2"
         />
       </div>
     </section>
@@ -31,6 +32,7 @@
           alt="Suasana meja saji DapurNaya di sebuah acara"
           class="w-full rotate-1 rounded-[2rem] border-4 border-white object-cover shadow-float transition-transform duration-700 hover:rotate-0"
           loading="lazy"
+          decoding="async"
         />
         <div>
           <p class="text-xs font-extrabold uppercase tracking-[0.22em] text-clay">{{ content.pages.layanan.termasukEyebrow }}</p>

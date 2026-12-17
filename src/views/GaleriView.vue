@@ -14,6 +14,8 @@
         <button
           v-for="kat in kategori"
           :key="kat"
+          type="button"
+          :aria-pressed="filterAktif === kat"
           @click="filterAktif = kat"
           class="rounded-full px-6 py-2.5 text-sm font-bold transition-all duration-300 active:scale-95"
           :class="filterAktif === kat
@@ -39,6 +41,7 @@
             :alt="foto.judul"
             class="w-full object-cover transition-transform duration-700 group-hover:scale-105"
             loading="lazy"
+            decoding="async"
           />
           <span class="absolute inset-0 bg-gradient-to-t from-loam/80 via-loam/10 to-transparent opacity-90 transition-opacity duration-300 group-hover:opacity-100"></span>
           <span class="absolute inset-x-0 bottom-0 flex items-end justify-between gap-3 p-5">
@@ -64,7 +67,14 @@
       />
     </div>
 
-    <GaleriModal v-model="modalBuka" :foto="fotoAktif" />
+    <GaleriModal
+      v-model="modalBuka"
+      :foto="fotoAktif"
+      :indeks="indeksAktif"
+      :total="fotoTampil.length"
+      @prev="geserModal(-1)"
+      @next="geserModal(1)"
+    />
   </div>
 </template>
 
@@ -100,5 +110,11 @@ const radiusGaleri = (i) => ['rounded-[2rem]', 'rounded-[2rem_3.5rem_2rem_2rem]'
 const bukaModal = (i) => {
   indeksAktif.value = i
   modalBuka.value = true
+}
+
+const geserModal = (arah) => {
+  const jumlah = fotoTampil.value.length
+  if (jumlah <= 1) return
+  indeksAktif.value = (indeksAktif.value + arah + jumlah) % jumlah
 }
 </script>
